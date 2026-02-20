@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lorenz Scientific Calculator</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+background:#1b1b1b;
+font-family:Courier New;
+}
+
+/* NAV */
+.navbar{background:#2b1f14}
+.nav-link{color:#f5d48b !important;cursor:pointer}
+.title{color:#f5d48b}
+
+/* CALC BOX */
+.calc{
+max-width:420px;
+margin:auto;
+background:linear-gradient(145deg,#3a2d1f,#1c140c);
+border:3px solid #6b4f2a;
+border-radius:12px;
+padding:15px;
+}
+
+/* DISPLAY */
+.display{
+background:#021;
+color:#0f0;
+font-size:24px;
+text-shadow:0 0 6px #0f0;
+}
+
+/* PERFECT FIT GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(6,1fr);
+gap:6px;
+}
+
+/* BUTTON */
+.btn-v{
+background:#4a3a25;
+color:#f5e6c8;
+border:1px solid #7c5d2c;
+padding:8px 0;
+font-size:14px;
+}
+.btn-v:hover{background:#6b4f2a}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar px-3">
+<span class="navbar-brand title">Lorenz Calculator</span>
+</nav>
+
+<div class="container mt-4">
+
+<div class="calc">
+
+<input id="display" class="form-control display mb-2 text-end" readonly>
+
+<div class="grid">
+
+<button class="btn btn-v" onclick="mc()">MC</button>
+<button class="btn btn-v" onclick="mr()">MR</button>
+<button class="btn btn-v" onclick="mplus()">M+</button>
+<button class="btn btn-v" onclick="mminus()">M-</button>
+<button class="btn btn-danger" onclick="clr()">AC</button>
+<button class="btn btn-danger" onclick="del()">DEL</button>
+
+<button class="btn btn-v" onclick="append('Math.PI')">π</button>
+<button class="btn btn-v" onclick="append('Math.E')">e</button>
+<button class="btn btn-v" onclick="append('(')">(</button>
+<button class="btn btn-v" onclick="append(')')">)</button>
+<button class="btn btn-v" onclick="append('/')">÷</button>
+<button class="btn btn-v" onclick="append('*')">×</button>
+
+<button class="btn btn-v" onclick="append('7')">7</button>
+<button class="btn btn-v" onclick="append('8')">8</button>
+<button class="btn btn-v" onclick="append('9')">9</button>
+<button class="btn btn-v" onclick="append('-')">-</button>
+<button class="btn btn-v" onclick="sqrt()">√</button>
+<button class="btn btn-v" onclick="power()">x²</button>
+
+<button class="btn btn-v" onclick="append('4')">4</button>
+<button class="btn btn-v" onclick="append('5')">5</button>
+<button class="btn btn-v" onclick="append('6')">6</button>
+<button class="btn btn-v" onclick="append('+')">+</button>
+<button class="btn btn-v" onclick="log()">log</button>
+<button class="btn btn-v" onclick="ln()">ln</button>
+
+<button class="btn btn-v" onclick="append('1')">1</button>
+<button class="btn btn-v" onclick="append('2')">2</button>
+<button class="btn btn-v" onclick="append('3')">3</button>
+<button class="btn btn-v" onclick="sin()">sin</button>
+<button class="btn btn-v" onclick="cos()">cos</button>
+<button class="btn btn-v" onclick="tan()">tan</button>
+
+<button class="btn btn-v" style="grid-column:span 2" onclick="append('0')">0</button>
+<button class="btn btn-v" onclick="append('.')">.</button>
+<button class="btn btn-v" onclick="factorial()">n!</button>
+<button class="btn btn-success" style="grid-column:span 2" onclick="calc()">=</button>
+
+</div>
+</div>
+
+</div>
+
+<script>
+let d=document.getElementById("display"),mem=0;
+
+function append(v){d.value+=v}
+function clr(){d.value=""}
+function del(){d.value=d.value.slice(0,-1)}
+function calc(){try{d.value=eval(d.value)}catch{d.value="Error"}}
+
+function sqrt(){d.value=Math.sqrt(d.value)}
+function power(){d.value=d.value**2}
+function log(){d.value=Math.log10(d.value)}
+function ln(){d.value=Math.log(d.value)}
+function sin(){d.value=Math.sin(d.value*Math.PI/180)}
+function cos(){d.value=Math.cos(d.value*Math.PI/180)}
+function tan(){d.value=Math.tan(d.value*Math.PI/180)}
+
+function factorial(){let n=d.value,r=1;for(let i=1;i<=n;i++)r*=i;d.value=r}
+
+function mc(){mem=0}
+function mr(){d.value+=mem}
+function mplus(){mem+=Number(d.value)}
+function mminus(){mem-=Number(d.value)}
+</script>
+
+</body>
+</html>
